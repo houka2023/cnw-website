@@ -12,6 +12,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "versions/version-c", "run", "dev", "--", "--port", "3103"],
       "port": 3103
+    },
+    {
+      "name": "design",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "3105", "--bind", "127.0.0.1", "--directory", "design"],
+      "port": 3105
     }
   ]
 }
