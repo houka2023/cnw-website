@@ -60,7 +60,7 @@ function HighlightSections({ h }: { h: ProjectHighlight }) {
           <div className="md:col-span-3">
             <span className="tag text-white/70 before:bg-white">この案件の特長</span>
             <h2 id="highlight-title" className="mt-4 text-[clamp(22px,2.2vw,28px)] leading-[1.45] font-medium">
-              AIとロボットを、ひとつのシステムに
+              AIが見て、ロボットが測り、人が決める
             </h2>
           </div>
           <div className="min-w-0 md:col-span-9">
@@ -69,7 +69,7 @@ function HighlightSections({ h }: { h: ProjectHighlight }) {
         </div>
       </section>
 
-      <Section label="概要" title="何をつくったか" className="border-t-0">
+      <Section label="概要" title="どんなシステムか" className="border-t-0">
         <div className="prose-ja max-w-[40em]">
           {h.overview.map((p) => (
             <p key={p.slice(0, 16)}>{p}</p>
@@ -77,7 +77,7 @@ function HighlightSections({ h }: { h: ProjectHighlight }) {
         </div>
       </Section>
 
-      <Section label="AI" title="AIが担うこと">
+      <Section label="AI" title="AIにできること">
         <ul className="grid gap-x-8 border-b border-rule md:grid-cols-2">
           {h.aiRoles.map((r) => (
             <li key={r.title} className="border-t border-rule py-5">

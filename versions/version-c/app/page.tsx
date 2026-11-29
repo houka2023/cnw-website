@@ -4,10 +4,11 @@ import { CityClock } from "@/components/site/CityClock";
 import { CityName } from "@/components/site/CityName";
 import { EastAsiaMap } from "@/components/site/EastAsiaMap";
 import { DotPattern } from "@/components/ui/dot-pattern";
+import { AiPillars } from "@/components/site/AiPillars";
 import { AiTag } from "@/components/site/AiTag";
 import { SectionHead } from "@/components/site/SectionHead";
 import { offices, services } from "@/lib/site";
-import { getProject, getProjectDetail, projects } from "@/lib/projects";
+import { getProject, getProjectHighlight, projects } from "@/lib/projects";
 
 const cityNotes = {
   tokyo: { clock: "日本時間", role: "本社", place: "東京都練馬区高松1-31-12" },
@@ -27,7 +28,8 @@ const pickedSlugs = [
 
 export default function Home() {
   const [dev, ...others] = services;
-  const featured = getProjectDetail("municipal-visualization")!;
+  const featured = projects.find((x) => x.featured)!;
+  const highlight = getProjectHighlight(featured.slug);
   const picked = pickedSlugs.map((s) => getProject(s)!).filter(Boolean);
 
   return (
@@ -142,7 +144,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured project: the one dark band on the page */}
+      {/* Featured project: the one dark band on the page (the AI showcase) */}
       <section className="on-dark relative overflow-hidden" aria-labelledby="home-featured">
         <span aria-hidden className="pointer-events-none absolute top-0 right-0 h-[80%] w-[70%] md:w-[55%]">
           <DotPattern
@@ -153,43 +155,33 @@ export default function Home() {
           />
         </span>
         <div className="wrap relative py-16 md:py-28">
-          <SectionHead id="home-featured" title="最近の案件" link={{ href: `/projects/${featured.slug}/`, label: "案件の詳細" }} />
+          <SectionHead id="home-featured" title="注目の案件" link={{ href: `/projects/${featured.slug}/`, label: "案件の概要" }} />
           <div className="mt-10 grid gap-8 border-t border-white/30 pt-8 lg:grid-cols-[5fr_7fr] lg:gap-12">
             <div>
-              <h3 className="text-[clamp(22px,2.2vw,30px)] leading-[1.5]">
+              <p
+                aria-hidden="true"
+                className="font-display text-[clamp(84px,11vw,168px)] leading-[0.9] font-medium tracking-[-0.04em] text-seiji-light [font-stretch:125%]"
+              >
+                AI
+              </p>
+              <p className="mt-5 text-[13px] leading-[1.8] text-white/70">
+                {featured.industry}　{featured.client}
+              </p>
+            </div>
+            <div>
+              <h3 className="text-[clamp(22px,2.4vw,32px)] leading-[1.5]">
                 <Link href={`/projects/${featured.slug}/`} className="transition-colors hover:text-seiji-light">
                   {featured.title}
                 </Link>
               </h3>
-              <p className="mt-4 text-[13px] leading-[1.8] text-white/70">
-                {featured.industry}　{featured.client}
-                <br />
-                {featured.period}
-                <br />
-                {featured.scale}
-              </p>
-            </div>
-            <div>
-              <div className="grid border-t border-white/15 md:grid-cols-3">
-                {featured.evaluationModel!.axes.map((axis, i) => (
-                  <div
-                    key={axis.name}
-                    className={
-                      "border-b border-white/15 py-5 md:pr-4" + (i > 0 ? " md:border-l md:pl-4" : "")
-                    }
-                  >
-                    <b className="block text-base text-seiji-light">{axis.name}</b>
-                    <span className="mt-2 block text-[13px] leading-[1.8] text-white/70">
-                      {axis.metrics.slice(0, 2).join("、")}など{axis.metrics.length}指標
-                    </span>
-                  </div>
-                ))}
-              </div>
-              <p className="mt-5 text-[15px] leading-[1.9] text-white/80">
-                全国1,700以上の自治体を、オープンデータとWebクローリングで集めた定性データの両面から可視化しました。
-              </p>
+              <p className="mt-5 max-w-[40em] text-[15px] leading-[1.9] text-white/80">{featured.excerpt}</p>
             </div>
           </div>
+          {highlight && (
+            <div className="mt-10 md:mt-14">
+              <AiPillars pillars={highlight.pillars} />
+            </div>
+          )}
         </div>
       </section>
 

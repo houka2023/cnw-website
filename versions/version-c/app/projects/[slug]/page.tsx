@@ -196,7 +196,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             </span>
             <div className="wrap relative py-14 md:py-20">
               <h2 id="highlight-title" className="text-[clamp(22px,2.2vw,28px)] leading-[1.4]">
-                AIとロボットを、ひとつのシステムに
+                AIが見て、ロボットが測り、人が決める
               </h2>
               <div className="mt-8">
                 <AiPillars pillars={h.pillars} />
@@ -205,14 +205,14 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           </section>
 
           <div className="wrap pt-6 md:pt-10">
-            <Block title="概要">
+            <Block title="どんなシステムか">
               <div className="max-w-[40em] space-y-5 text-base leading-[1.9]">
                 {h.overview.map((t) => (
                   <p key={t.slice(0, 16)}>{t}</p>
                 ))}
               </div>
             </Block>
-            <Block title="AIが担うこと">
+            <Block title="AIにできること">
               <ul className="grid border-t border-line md:grid-cols-2 md:gap-x-8">
                 {h.aiRoles.map((r) => (
                   <li key={r.title} className="border-b border-line py-5">

@@ -11,10 +11,11 @@ import {
 } from "@/components/ui/table";
 import Section from "@/components/site/Section";
 import CtaBand from "@/components/site/CtaBand";
+import AiPillars from "@/components/site/AiPillars";
 import AiTag from "@/components/site/AiTag";
 import LedgerGrid from "@/components/site/LedgerGrid";
 import { offices, services } from "@/lib/site";
-import { getProject, getProjectDetail, projects } from "@/lib/projects";
+import { getProject, getProjectHighlight, projects } from "@/lib/projects";
 
 const ledgerSlugs = [
   "rail-wheelset-ai-inspection",
@@ -46,7 +47,8 @@ const surfaceMask = "linear-gradient(to left, #000 0%, transparent 55%)";
 export default function Home() {
   const ledger = ledgerSlugs.map((s) => getProject(s)!);
   const preview = previewSlugs.map((s) => getProject(s)!);
-  const featured = getProjectDetail("municipal-visualization")!;
+  const featured = projects.find((x) => x.featured)!;
+  const highlight = getProjectHighlight(featured.slug);
 
   return (
     <>
@@ -128,36 +130,34 @@ export default function Home() {
         </ul>
       </Section>
 
-      {/* The one dark band: featured case */}
-      <section className="relative z-10 overflow-hidden bg-ai-deep text-white">
+      {/* The one dark band: the AI showcase project */}
+      <section className="relative z-10 overflow-hidden bg-ai-deep text-white" aria-labelledby="home-featured">
         <LedgerGrid tone="white" span="full" mask={bandMask} />
         <div className="wrap relative grid gap-y-8 py-16 md:grid-cols-12 md:gap-x-8 md:py-24">
           <div className="md:col-span-3">
             <span className="tag text-white/70 before:bg-white">注目の案件</span>
+            <p aria-hidden="true" className="mt-4 text-[clamp(72px,9vw,128px)] leading-none font-medium tracking-[-0.02em]">
+              AI
+            </p>
             <p className="mt-4 text-sm leading-[1.8] text-white/70">
               {featured.industry}　{featured.client}
-              <br />
-              {featured.period}
             </p>
           </div>
           <div className="min-w-0 md:col-span-9">
-            <h2 className="text-[clamp(24px,2.8vw,36px)] leading-[1.45] font-normal">{featured.title}</h2>
+            <h2 id="home-featured" className="text-[clamp(24px,2.8vw,36px)] leading-[1.45] font-normal">
+              {featured.title}
+            </h2>
             <p className="mt-5 max-w-[40em] text-[15px] leading-[1.9] text-white/80">{featured.excerpt}</p>
-            <ul className="mt-10 grid gap-x-8 sm:grid-cols-3">
-              {featured.evaluationModel!.axes.map((a) => (
-                <li key={a.name} className="border-t border-white/30 py-4">
-                  <h3 className="text-[17px] font-medium">{a.name}</h3>
-                  <p className="mt-1 text-[13px] leading-[1.8] text-white/70">
-                    {a.metrics.slice(0, 2).join("、")}など{a.metrics.length}指標
-                  </p>
-                </li>
-              ))}
-            </ul>
+            {highlight && (
+              <div className="mt-10">
+                <AiPillars pillars={highlight.pillars} />
+              </div>
+            )}
             <Link
               href={`/projects/${featured.slug}/`}
-              className="mt-6 inline-flex min-h-11 items-center font-medium text-white underline decoration-white/50 underline-offset-[6px] transition-colors hover:decoration-white"
+              className="mt-4 inline-flex min-h-11 items-center font-medium text-white underline decoration-white/50 underline-offset-[6px] transition-colors hover:decoration-white"
             >
-              案件の詳細を見る
+              案件の概要を見る
             </Link>
           </div>
         </div>
