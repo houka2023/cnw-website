@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CNW たたき台 3案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=BIZ+UDPGothic:wght@400;700&family=IBM+Plex+Sans+JP:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #E6E6E6; color: #222; font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", sans-serif; }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  h1, h2, h3, p, dl, dd, ul, ol { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  .jp-wrap { word-break: auto-phrase; line-break: strict; }
+
+  /* ---------- Review chrome (outside the mockups) ---------- */
+  .intro { max-width: 1280px; margin: 0 auto; padding: 40px 20px 24px; }
+  .intro h1 { font-size: 22px; font-weight: 600; letter-spacing: .01em; }
+  .intro p { margin-top: 8px; font-size: 14px; line-height: 1.8; color: #555; max-width: 720px; }
+  .picker { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .picker a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #fff; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; text-decoration: none; }
+  .picker a:hover { border-color: #222; }
+  .frame { max-width: 1440px; margin: 0 auto 64px; padding: 0 20px; }
+  .frame-head { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; padding: 16px 0 12px; }
+  .frame-head h2 { font-size: 18px; font-weight: 600; }
+  .frame-head p { font-size: 13px; color: #666; }
+  .frame-body { background: #fff; box-shadow: 0 0 0 1px #ccc; overflow: hidden; }
+  @media (max-width: 600px) {
+    .frame { padding: 0; }
+    .frame-head { padding: 16px 20px 12px; }
+    .frame-body { box-shadow: none; }
+  }
+
+  :focus-visible { outline: 2px solid #1D3F8F; outline-offset: 2px; }
+  /* 44px tap targets for standalone links */
+  .mB-logo, .mC-logo, .mA-ledger a.more, .mC-u, .mB-cta a.mail { display: inline-flex; align-items: center; min-height: 44px; }
+  .mA-logo { padding: 12px 0; }
+
+  /* =========================================================
+     案A 台帳 Ledger — SmartHR / Stripe / Preferred Networks
+     ========================================================= */
+  .mA {
+    --paper: #FFFFFF; --ink: #1F2328; --ink-2: #545B64; --rule: #DADDE1; --ai: #1D3F8F; --ai-soft: #EEF1F8;
+    background: var(--paper); color: var(--ink);
+    font-family: "IBM Plex Sans JP", sans-serif; font-feature-settings: "palt";
+  }
+  .mA .wrap { position: relative; max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+  /* visible vertical guides (Stripe) */
+  .mA .guides { position: relative; }
+  .mA .guides::before, .mA .guides::after { content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: var(--rule); pointer-events: none; }
+  .mA .guides::before { left: max(24px, calc(50% - 616px)); }
+  .mA .guides::after { right: max(24px, calc(50% - 616px)); }
+
+  .mA-nav { border-bottom: 1px solid var(--rule); }
+  .mA-nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .mA-logo { display: flex; align-items: baseline; gap: 12px; text-decoration: none; }
+  .mA-logo b { font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+  .mA-logo span { font-size: 12px; color: var(--ink-2); }
+  .mA-links { display: flex; align-items: center; gap: 28px; font-size: 14px; }
+  .mA-links a { text-decoration: none; padding: 8px 0; background: linear-gradient(var(--ai), var(--ai)) 0 100% / 0 1px no-repeat; transition: background-size .3s ease-out; }
+  @media (hover: hover) { .mA-links a:hover { background-size: 100% 1px; } }
+  .mA-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 2px; font-size: 14px; font-weight: 500; text-decoration: none; border: 1px solid var(--ai); transition: background-color .2s, color .2s; }
+  .mA-btn.fill { background: var(--ai); color: #fff; }
+  .mA-btn.line { color: var(--ai); }
+  @media (hover: hover) { .mA-btn.fill:hover { background: var(--ink); border-color: var(--ink); } .mA-btn.line:hover { background: var(--ai-soft); } }
+  .mA-links .mA-btn { background-image: none; padding: 0 20px; color: #fff; }
+  .mA-menu { display: none; }
+
+  .mA-hero .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 32px; padding-top: 96px; padding-bottom: 96px; }
+  .mA-hero-copy { grid-column: 1 / span 7; }
+  .mA-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-2); }
+  .mA-tag::before { content: ""; width: 10px; height: 10px; background: var(--ai); }
+  .mA-hero h1 { margin-top: 24px; font-size: clamp(32px, 4.2vw, 54px); line-height: 1.32; font-weight: 400; letter-spacing: .01em; }
+  .mA-hero-copy > p { margin-top: 24px; max-width: 32em; font-size: 16px; line-height: 1.9; color: var(--ink-2); }
+  .mA-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+  .mA-ledger { grid-column: 9 / span 4; align-self: end; font-size: 13px; }
+  .mA-ledger-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
+  .mA-ledger-head b { font-size: 14px; font-weight: 600; }
+  .mA-ledger-head span { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .mA-ledger li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .mA-ledger li em { font-style: normal; color: var(--ai); font-weight: 500; }
+  .mA-ledger li span { display: block; color: var(--ink-2); font-size: 12px; margin-top: 2px; }
+  .mA-ledger a.more { display: inline-block; margin-top: 12px; color: var(--ai); font-weight: 500; text-decoration: none; padding: 8px 0; }
+  @media (hover: hover) { .mA-ledger a.more:hover { text-decoration: underline; text-underline-offset: 4px; } }
+
+  .mA-sec { border-top: 1px solid var(--rule); }
+  .mA-sec .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 32px; padding-top: 96px; padding-bottom: 96px; }
+  .mA-sec-label { grid-column: 1 / span 3; }
+  .mA-sec-label h2 { margin-top: 16px; font-size: 28px; font-weight: 500; line-height: 1.4; }
+  .mA-sec-body { grid-column: 4 / span 9; }
+  .mA-svc { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px 32px; padding: 28px 0; border-top: 1px solid var(--rule); }
+  .mA-svc:last-child { border-bottom: 1px solid var(--rule); }
+  .mA-svc h3 { font-size: 20px; font-weight: 500; line-height: 1.5; }
+  .mA-svc p { font-size: 15px; line-height: 1.9; color: var(--ink-2); }
+
+  .mA-offices { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .mA-office h3 { font-size: 20px; font-weight: 500; padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
+  .mA-office dl { display: grid; grid-template-columns: 72px 1fr; font-size: 14px; line-height: 1.8; }
+  .mA-office dt, .mA-office dd { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .mA-office dt { color: var(--ink-2); }
+
+  .mA-cta { background: var(--ai); color: #fff; }
+  .mA-cta .wrap { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding-top: 64px; padding-bottom: 64px; }
+  .mA-cta p { font-size: clamp(22px, 2.6vw, 32px); line-height: 1.5; }
+  .mA-cta .mA-btn { background: #fff; color: var(--ai); border-color: #fff; }
+  @media (hover: hover) { .mA-cta .mA-btn:hover { background: transparent; color: #fff; } }
+  .mA-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 24px; padding-bottom: 24px; font-size: 12px; color: var(--ink-2); }
+
+  @media (max-width: 900px) {
+    .mA .wrap { padding: 0 20px; }
+    .mA .guides::before { left: 10px; } .mA .guides::after { right: 10px; }
+    .mA-logo b { white-space: nowrap; }
+    .mA-logo span { display: none; }
+    .mA-links a:not(.mA-btn) { display: none; }
+    .mA-links .mA-btn { display: none; }
+    .mA-menu { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font: inherit; font-size: 14px; background: none; border: 0; color: var(--ink); }
+    .mA-hero .wrap, .mA-sec .wrap { display: block; padding-top: 64px; padding-bottom: 64px; }
+    .mA-ledger { margin-top: 56px; }
+    .mA-sec-body { margin-top: 32px; }
+    .mA-svc { grid-template-columns: 1fr; }
+    .mA-offices { grid-template-columns: 1fr; gap: 48px; }
+  }
+
+  /* =========================================================
+     案B 宣言 Manifesto — 37signals / Sun* / Goodpatch
+     ========================================================= */
+  .mB {
+    --shu: #B8321F; --shu-deep: #9A2817; --white: #FFFFFF; --sumi: #1C1A19; --mute: #6E6762; --line: #E5DED9;
+    background: var(--white); color: var(--sumi);
+    font-family: "Zen Kaku Gothic New", sans-serif; font-feature-settings: "palt";
+  }
+  .mB .wrap { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+  .mB-top { background: var(--shu); color: var(--white); }
+  .mB-nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+  .mB-logo { font-weight: 900; font-size: 22px; letter-spacing: .02em; text-decoration: none; }
+  .mB-links { display: flex; gap: 28px; font-size: 15px; font-weight: 700; }
+  .mB-links a { text-decoration: none; padding: 8px 0; opacity: .85; transition: opacity .2s; }
+  @media (hover: hover) { .mB-links a:hover { opacity: 1; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; } }
+  .mB-menu { display: none; }
+
+  .mB-hero .wrap { padding-top: 96px; padding-bottom: 112px; }
+  .mB-decl li { white-space: nowrap; font-size: clamp(32px, 8.6vw, 104px); font-weight: 900; line-height: 1.18; letter-spacing: .02em; }
+  .mB-decl li { opacity: 0; transform: translateY(12px); animation: mB-in .6s ease-out forwards; }
+  .mB-decl li:nth-child(2) { animation-delay: .25s; }
+  .mB-decl li:nth-child(3) { animation-delay: .5s; }
+  .mB-decl li:nth-child(4) { animation-delay: .75s; }
+  @keyframes mB-in { to { opacity: 1; transform: none; } }
+  .mB-hero-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 64px; padding-top: 24px; border-top: 2px solid rgba(255,255,255,.4); }
+  .mB-hero-sub p { font-size: 17px; line-height: 1.9; max-width: 30em; }
+  .mB-hero-sub a { justify-self: end; align-self: start; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: var(--white); color: var(--shu); font-weight: 700; font-size: 16px; text-decoration: none; border-radius: 999px; border: 2px solid var(--white); transition: background-color .2s, color .2s; }
+  @media (hover: hover) { .mB-hero-sub a:hover { background: transparent; color: var(--white); } }
+
+  .mB-sec .wrap { padding-top: 112px; padding-bottom: 112px; }
+  .mB-sec h2 { font-size: clamp(28px, 3.4vw, 44px); font-weight: 900; line-height: 1.3; }
+  .mB-sec .lead { margin-top: 16px; font-size: 16px; line-height: 1.9; color: var(--mute); max-width: 36em; }
+  .mB-svc { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: 56px; }
+  .mB-svc li { padding: 28px 0; border-top: 2px solid var(--sumi); }
+  .mB-svc h3 { font-size: 24px; font-weight: 700; line-height: 1.4; }
+  .mB-svc p { margin-top: 12px; font-size: 15px; line-height: 1.9; color: var(--mute); }
+
+  .mB-works { background: #F7F3F0; }
+  .mB-wall { margin-top: 48px; font-size: clamp(20px, 2.3vw, 30px); font-weight: 700; line-height: 1.75; color: #B3AAA4; }
+  .mB-wall a { color: var(--sumi); text-decoration: none; transition: color .2s; }
+  .mB-wall .nm { display: inline-block; }
+  .mB-wall span.sep { color: #D4CBC5; padding: 0 .3em; font-weight: 400; }
+  @media (hover: hover) { .mB-wall a:hover { color: var(--shu); } }
+  .mB-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+  .mB-filter button { min-height: 44px; padding: 0 18px; font: inherit; font-size: 14px; font-weight: 700; color: var(--sumi); background: transparent; border: 2px solid var(--sumi); border-radius: 999px; cursor: pointer; transition: background-color .2s, color .2s; }
+  .mB-filter button[aria-pressed="true"] { background: var(--sumi); color: var(--white); }
+  @media (hover: hover) { .mB-filter button:hover { background: var(--sumi); color: var(--white); } }
+
+  .mB-cta { background: var(--shu); color: var(--white); }
+  .mB-cta .wrap { padding-top: 96px; padding-bottom: 96px; }
+  .mB-cta h2 { font-size: clamp(32px, 5vw, 64px); font-weight: 900; line-height: 1.25; }
+  .mB-cta a.mail { display: inline-block; margin-top: 32px; font-size: clamp(18px, 2.2vw, 26px); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; padding: 8px 0; }
+  @media (hover: hover) { .mB-cta a.mail:hover { text-decoration-color: transparent; } }
+  .mB-foot { background: var(--shu-deep); color: rgba(255,255,255,.8); font-size: 12px; }
+  .mB-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 20px; padding-bottom: 20px; }
+
+  @media (max-width: 900px) {
+    .mB .wrap { padding: 0 20px; }
+    .mB-nav .wrap { height: 64px; }
+    .mB-links { display: none; }
+    .mB-menu { display: inline-flex; align-items: center; min-height: 44px; font: inherit; font-weight: 700; color: var(--white); background: none; border: 0; padding: 0 4px; }
+    .mB-hero .wrap { padding-top: 48px; padding-bottom: 64px; }
+    .mB-hero-sub { grid-template-columns: 1fr; gap: 24px; margin-top: 40px; }
+    .mB-hero-sub a { justify-self: start; }
+    .mB-sec .wrap, .mB-cta .wrap { padding-top: 64px; padding-bottom: 64px; }
+    .mB-svc { grid-template-columns: 1fr; margin-top: 40px; }
+    .mB-wall { font-size: 17px; line-height: 2; }
+  }
+  @media (prefers-reduced-motion: reduce) { .mB-decl li { animation: none; opacity: 1; transform: none; } }
+
+  /* =========================================================
+     案C 二都 Two Cities — Takram / Vercel / Sansan
+     ========================================================= */
+  .mC {
+    --bg: #EEF0EC; --ink: #16201C; --ink-2: #4D5853; --line: #C7CEC8; --seiji: #2F6F62; --panel: #E3E7E2;
+    background: var(--bg); color: var(--ink);
+    font-family: "BIZ UDPGothic", sans-serif; font-feature-settings: "palt";
+  }
+  .mC .lat { font-family: "Archivo", sans-serif; }
+  .mC .wrap { max-width: 1376px; margin: 0 auto; padding: 0 24px; }
+  .mC-nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+  .mC-logo { font-family: "Archivo", sans-serif; font-stretch: 112%; font-weight: 600; font-size: 22px; letter-spacing: -.02em; text-decoration: none; }
+  .mC-links { display: flex; gap: 32px; font-size: 14px; font-weight: 700; }
+  .mC-links a { text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent; transition: border-color .2s; }
+  @media (hover: hover) { .mC-links a:hover { border-color: var(--seiji); } }
+  .mC-menu { display: none; }
+
+  .mC-hero .wrap { padding-top: 80px; }
+  .mC-hero h1 { font-size: clamp(30px, 3.9vw, 52px); font-weight: 400; line-height: 1.4; letter-spacing: .01em; max-width: 15em; }
+  .mC-hero .lead { margin-top: 20px; font-size: 16px; line-height: 1.9; color: var(--ink-2); max-width: 34em; }
+  .mC-cities { display: grid; grid-template-columns: 1fr 1fr; margin-top: 72px; border-top: 1px solid var(--ink); }
+  .mC-city { padding: 28px 0 40px; }
+  .mC-city + .mC-city { border-left: 1px solid var(--ink); padding-left: 24px; }
+  .mC-city h2 { font-family: "Archivo", sans-serif; font-stretch: 125%; font-weight: 500; font-size: clamp(44px, 7.6vw, 120px); line-height: .95; letter-spacing: -.04em; }
+  .mC-time { margin-top: 16px; font-family: "Archivo", sans-serif; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .mC-time small { font-size: 13px; color: var(--ink-2); margin-left: 8px; }
+  .mC-city p { margin-top: 12px; font-size: 14px; line-height: 1.8; color: var(--ink-2); }
+  .mC-city p b { color: var(--ink); font-weight: 700; }
+
+  .mC-sec .wrap { padding-top: 112px; padding-bottom: 112px; }
+  .mC-sec-head { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: end; }
+  .mC-sec-head h2 { font-size: clamp(24px, 2.6vw, 34px); font-weight: 400; line-height: 1.4; }
+  .mC-u { color: var(--ink); font-weight: 700; font-size: 14px; text-decoration: none; padding: 8px 0; border-bottom: 2px solid var(--seiji); transition: color .2s; }
+  @media (hover: hover) { .mC-u:hover { color: var(--seiji); } }
+
+  .mC-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: auto auto; gap: 12px; margin-top: 40px; }
+  .mC-tile { padding: 28px; border-radius: 2px; background: var(--panel); min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+  .mC-tile.big { grid-row: span 2; background: var(--seiji); color: #fff; min-height: 452px; }
+  .mC-tile.wide { grid-column: span 2; }
+  .mC-tile h3 { font-size: 20px; font-weight: 700; line-height: 1.5; }
+  .mC-tile.big h3 { font-size: clamp(26px, 2.6vw, 36px); font-weight: 400; line-height: 1.4; }
+  .mC-tile p { font-size: 14px; line-height: 1.85; color: var(--ink-2); }
+  .mC-tile.big p { color: rgba(255,255,255,.85); font-size: 15px; max-width: 30em; }
+  .mC-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mC-tech span { font-family: "Archivo", sans-serif; font-size: 12px; padding: 4px 8px; border: 1px solid rgba(255,255,255,.5); border-radius: 2px; }
+
+  .mC-feature { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--ink); }
+  .mC-feature h3 { font-size: clamp(22px, 2.2vw, 30px); font-weight: 400; line-height: 1.5; }
+  .mC-feature .meta { margin-top: 16px; font-size: 13px; line-height: 1.8; color: var(--ink-2); }
+  .mC-axes { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .mC-axes div { padding: 20px 16px 20px 0; border-bottom: 1px solid var(--line); }
+  .mC-axes div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+  .mC-axes b { display: block; font-size: 16px; }
+  .mC-axes span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.8; color: var(--ink-2); }
+  .mC-feature-body p { margin-top: 20px; font-size: 15px; line-height: 1.9; color: var(--ink-2); }
+
+  .mC-foot { border-top: 1px solid var(--ink); }
+  .mC-foot .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding-top: 48px; padding-bottom: 32px; }
+  .mC-foot .big { font-family: "Archivo", sans-serif; font-stretch: 112%; font-size: clamp(22px, 2.6vw, 34px); letter-spacing: -.02em; text-decoration: none; border-bottom: 2px solid var(--seiji); padding-bottom: 4px; transition: color .2s; overflow-wrap: anywhere; }
+  @media (hover: hover) { .mC-foot .big:hover { color: var(--seiji); } }
+  .mC-foot p { font-size: 13px; line-height: 1.9; color: var(--ink-2); }
+  .mC-foot small { display: block; grid-column: 1 / -1; font-size: 12px; color: var(--ink-2); padding-top: 24px; }
+
+  @media (max-width: 900px) {
+    .mC .wrap { padding: 0 20px; }
+    .mC-links { display: none; }
+    .mC-menu { display: inline-flex; align-items: center; min-height: 44px; font: inherit; font-weight: 700; background: none; border: 0; color: var(--ink); padding: 0 4px; }
+    .mC-hero .wrap { padding-top: 48px; }
+    .mC-cities { grid-template-columns: 1fr; margin-top: 48px; }
+    .mC-city + .mC-city { border-left: 0; padding-left: 0; border-top: 1px solid var(--ink); }
+    .mC-sec .wrap { padding-top: 64px; padding-bottom: 64px; }
+    .mC-grid { grid-template-columns: 1fr; }
+    .mC-tile.big { grid-row: auto; min-height: 0; }
+    .mC-tile.wide { grid-column: auto; }
+    .mC-tile { min-height: 0; }
+    .mC-feature { grid-template-columns: 1fr; gap: 32px; }
+    .mC-axes { grid-template-columns: 1fr; }
+    .mC-axes div + div { padding-left: 0; border-left: 0; }
+    .mC-foot .wrap { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="intro">
+  <h1>CNW サイトリニューアル　たたき台 3案</h1>
+  <p>3案とも、DESIGN.md の参考サイト10件のうち別々のサイトを下敷きにしています。中身（会社情報・事業・実績）はすべて現行サイトの実データです。気に入った案をひとつ選んでください。選ばれるまで本番の制作には入りません。</p>
+  <nav class="picker" aria-label="案の切り替え">
+    <a href="#plan-a">案A　台帳</a>
+    <a href="#plan-b">案B　宣言</a>
+    <a href="#plan-c">案C　二都</a>
+  </nav>
+</header>
+
+<!-- ============================ 案A ============================ -->
+<section class="frame" id="plan-a">
+  <div class="frame-head">
+    <h2>案A　台帳（Ledger）</h2>
+    <p>参考：SmartHR（全幅罫線と小ラベル）、Stripe（縦のガイド線）、Preferred Networks（日本語見出しを Regular で組む）</p>
+  </div>
+  <div class="frame-body mA jp-wrap">
+    <div class="guides">
+      <nav class="mA-nav">
+        <div class="wrap">
+          <a class="mA-logo" href="#plan-a"><b>China Network</b><span>株式会社チャイナネットワーク</span></a>
+          <div class="mA-links">
+            <a href="#plan-a">会社概要</a>
+            <a href="#plan-a">事業</a>
+            <a href="#plan-a">実績</a>
+            <a href="#plan-a">拠点</a>
+            <a href="#plan-a">採用</a>
+            <a class="mA-btn fill" href="#plan-a">お問い合わせ</a>
+          </div>
+          <button class="mA-menu" type="button">メニュー</button>
+        </div>
+      </nav>
+
+      <div class="mA-hero">
+        <div class="wrap">
+          <div class="mA-hero-copy">
+            <span class="mA-tag">1996年設立　東京・杭州</span>
+            <h1>通信・金融・行政の基幹システムを、1996年から作り続けています。</h1>
+            <p>東京・練馬の本社と中国・杭州の開発拠点がひとつのチームとして、要件定義から保守までを担当します。</p>
+            <div class="mA-ctas">
+              <a class="mA-btn fill" href="#plan-a">実績を見る</a>
+              <a class="mA-btn line" href="#plan-a">開発の相談をする</a>
+            </div>
+          </div>
+          <div class="mA-ledger">
+            <div class="mA-ledger-head"><b>実績台帳</b><span>全50件より抜粋</span></div>
+            <ul>
+              <li><em>行政</em><div>自治体ターゲット選定支援システム<span>某大手SIerグループ</span></div></li>
+              <li><em>金融</em><div>融資稟議システム<span>某地方銀行</span></div></li>
+              <li><em>通信</em><div>伝送路警報システム<span>某通信大手</span></div></li>
+              <li><em>行政</em><div>電子政府・電子申請<span>政府機関</span></div></li>
+              <li><em>金融</em><div>次期勘定系システム<span>某銀行</span></div></li>
+            </ul>
+            <a class="more" href="#plan-a">50件すべてを見る</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="mA-sec">
+        <div class="wrap">
+          <div class="mA-sec-label">
+            <span class="mA-tag">事業</span>
+            <h2>4つの事業</h2>
+          </div>
+          <div class="mA-sec-body">
+            <div class="mA-svc"><h3>システム設計・開発・保守</h3><p>要件定義から保守まで一貫して対応します。通信・金融・行政の基幹系で長い実績があります。</p></div>
+            <div class="mA-svc"><h3>中国関係コンサルタント</h3><p>中国市場への進出、技術提携、オフショア開発を、日中両拠点の体制で橋渡しします。</p></div>
+            <div class="mA-svc"><h3>ソフトウェアパッケージ販売</h3><p>業務効率化のためのパッケージを、選定・導入から保守まで担当します。</p></div>
+            <div class="mA-svc"><h3>翻訳</h3><p>仕様書・技術文書・契約書を、IT分野の知識を持つスタッフが日中翻訳します。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mA-sec">
+        <div class="wrap">
+          <div class="mA-sec-label">
+            <span class="mA-tag">拠点</span>
+            <h2>東京と杭州</h2>
+          </div>
+          <div class="mA-sec-body mA-offices">
+            <div class="mA-office">
+              <h3>東京本社</h3>
+              <dl>
+                <dt>会社名</dt><dd>株式会社チャイナネットワーク</dd>
+                <dt>所在地</dt><dd>〒179-0075 東京都練馬区高松1-31-12</dd>
+                <dt>設立</dt><dd>1996年6月20日</dd>
+                <dt>資本金</dt><dd>1,000万円</dd>
+              </dl>
+            </div>
+            <div class="mA-office">
+              <h3>杭州開発拠点</h3>
+              <dl>
+                <dt>会社名</dt><dd>杭州立盛軟件開発有限公司</dd>
+                <dt>所在地</dt><dd>中国杭州市西湖区黄姑山路29号 頤高創業大厦902</dd>
+                <dt>設立</dt><dd>2000年</dd>
+                <dt>資本金</dt><dd>18万USドル</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="mA-cta">
+      <div class="wrap">
+        <p>開発のご相談は、メール1通から受け付けています。</p>
+        <a class="mA-btn" href="mailto:zhao@cnw-grp.com">zhao@cnw-grp.com に送る</a>
+      </div>
+    </section>
+    <footer class="mA-foot"><div class="wrap"><span>株式会社チャイナネットワーク</span><span>© 1996–2026 China Network Co., Ltd.</span></div></footer>
+  </div>
+</section>
+
+<!-- ============================ 案B ============================ -->
+<section class="frame" id="plan-b">
+  <div class="frame-head">
+    <h2>案B　宣言（Manifesto）</h2>
+    <p>参考：37signals（宣言のリストがそのままトップ）、Sun Asterisk（ブランド色を1色に絞る）、Goodpatch（色を面で使う）</p>
+  </div>
+  <div class="frame-body mB jp-wrap">
+    <div class="mB-top">
+      <nav class="mB-nav">
+        <div class="wrap">
+          <a class="mB-logo" href="#plan-b">CNW</a>
+          <div class="mB-links">
+            <a href="#plan-b">会社概要</a>
+            <a href="#plan-b">事業</a>
+            <a href="#plan-b">実績</a>
+            <a href="#plan-b">採用</a>
+            <a href="#plan-b">お問い合わせ</a>
+          </div>
+          <button class="mB-menu" type="button">メニュー</button>
+        </div>
+      </nav>
+      <div class="mB-hero">
+        <div class="wrap">
+          <h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">株式会社チャイナネットワークの理念：高質・高速・低価・創造</h1>
+          <ul class="mB-decl" aria-hidden="true">
+            <li>高質に作る。</li>
+            <li>高速に届ける。</li>
+            <li>低価で続ける。</li>
+            <li>創造をやめない。</li>
+          </ul>
+          <div class="mB-hero-sub">
+            <p>株式会社チャイナネットワークは、1996年に東京で生まれたシステム開発会社です。2000年からは杭州の自社拠点と一緒に、通信・金融・行政の基幹システムを作っています。</p>
+            <a href="#plan-b">開発の相談をする</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="mB-sec">
+      <div class="wrap">
+        <h2>やっていること</h2>
+        <p class="lead">開発を中心に、日本と中国のあいだに立つ仕事を4つ続けています。</p>
+        <ul class="mB-svc">
+          <li><h3>システム設計・開発・保守</h3><p>要件定義から保守まで一貫して担当。通信・金融・行政の基幹系が中心です。</p></li>
+          <li><h3>中国関係コンサルタント</h3><p>中国市場への進出、技術提携、オフショア開発の橋渡しをします。</p></li>
+          <li><h3>ソフトウェアパッケージ販売</h3><p>業務を効率化するパッケージを、選定から導入・保守まで。</p></li>
+          <li><h3>翻訳</h3><p>仕様書・技術文書・契約書を、IT分野に詳しいスタッフが日中翻訳します。</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="mB-sec mB-works">
+      <div class="wrap">
+        <h2>作ってきたもの</h2>
+        <p class="lead">これまでに担当した50件のうち、一部の名前です。分野で絞り込めます。</p>
+        <div class="mB-filter" role="group" aria-label="分野で絞り込む">
+          <button type="button" aria-pressed="true" data-f="all">すべて</button>
+          <button type="button" aria-pressed="false" data-f="通信">通信</button>
+          <button type="button" aria-pressed="false" data-f="金融">金融</button>
+          <button type="button" aria-pressed="false" data-f="行政">行政</button>
+          <button type="button" aria-pressed="false" data-f="その他">その他</button>
+        </div>
+        <p class="mB-wall" id="mB-wall"></p>
+      </div>
+    </section>
+
+    <section class="mB-cta">
+      <div class="wrap">
+        <h2>まずは、メール1通から。</h2>
+        <a class="mail" href="mailto:zhao@cnw-grp.com">zhao@cnw-grp.com</a>
+      </div>
+    </section>
+    <footer class="mB-foot"><div class="wrap"><span>株式会社チャイナネットワーク　東京都練馬区高松1-31-12</span><span>© 1996–2026 China Network Co., Ltd.</span></div></footer>
+  </div>
+</section>
+
+<!-- ============================ 案C ============================ -->
+<section class="frame" id="plan-c">
+  <div class="frame-head">
+    <h2>案C　二都（Two Cities）</h2>
+    <p>参考：Takram（左揃えと非対称グリッド）、Vercel（詰めた欧文見出し）、Sansan（アクセント色は下線だけ）</p>
+  </div>
+  <div class="frame-body mC jp-wrap">
+    <nav class="mC-nav">
+      <div class="wrap">
+        <a class="mC-logo" href="#plan-c">China Network</a>
+        <div class="mC-links">
+          <a href="#plan-c">会社概要</a>
+          <a href="#plan-c">事業</a>
+          <a href="#plan-c">実績</a>
+          <a href="#plan-c">採用</a>
+          <a href="#plan-c">お問い合わせ</a>
+        </div>
+        <button class="mC-menu" type="button">メニュー</button>
+      </div>
+    </nav>
+
+    <div class="mC-hero">
+      <div class="wrap">
+        <h1>東京と杭州、ふたつの拠点でひとつの開発チーム。</h1>
+        <p class="lead">株式会社チャイナネットワークは1996年から、日本の設計力と杭州の開発力を組み合わせて、通信・金融・行政の基幹システムを作っています。</p>
+        <div class="mC-cities">
+          <div class="mC-city">
+            <h2>Tokyo</h2>
+            <div class="mC-time"><span data-tz="Asia/Tokyo">--:--</span><small>日本時間</small></div>
+            <p><b>本社</b>　東京都練馬区高松1-31-12<br>1996年設立</p>
+          </div>
+          <div class="mC-city">
+            <h2>Hangzhou</h2>
+            <div class="mC-time"><span data-tz="Asia/Shanghai">--:--</span><small>中国時間（時差1時間）</small></div>
+            <p><b>開発拠点</b>　杭州立盛軟件開発有限公司<br>2000年設立</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="mC-sec">
+      <div class="wrap">
+        <div class="mC-sec-head">
+          <h2>事業</h2>
+          <a class="mC-u" href="#plan-c">事業の詳細</a>
+        </div>
+        <div class="mC-grid">
+          <div class="mC-tile big">
+            <h3>システム設計・開発・保守</h3>
+            <div>
+              <p>要件定義から保守まで、ひとつのチームで担当します。通信・金融・行政の基幹系を中心に、C/C++・Java・Oracle から Python・Django まで。</p>
+              <div class="mC-tech" style="margin-top:16px"><span>Java</span><span>C/C++</span><span>Oracle</span><span>Python</span><span>PostgreSQL</span></div>
+            </div>
+          </div>
+          <div class="mC-tile"><h3>中国関係コンサルタント</h3><p>中国市場への進出、技術提携、オフショア開発の橋渡し。</p></div>
+          <div class="mC-tile"><h3>翻訳</h3><p>仕様書・技術文書・契約書の日中翻訳。</p></div>
+          <div class="mC-tile wide"><h3>ソフトウェアパッケージ販売</h3><p>業務効率化のパッケージを、選定・導入から保守まで担当します。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mC-sec" style="padding-top:0">
+      <div class="wrap" style="padding-top:0">
+        <div class="mC-sec-head">
+          <h2>最近の案件</h2>
+          <a class="mC-u" href="#plan-c">実績50件を見る</a>
+        </div>
+        <div class="mC-feature">
+          <div>
+            <h3>自治体ターゲット選定支援システム PoC開発・検証</h3>
+            <p class="meta">行政　某大手SIerグループ<br>2022年7月〜2023年5月　日中混成チーム 約8名</p>
+          </div>
+          <div class="mC-feature-body">
+            <div class="mC-axes">
+              <div><b>自治体基礎力</b><span>人口、財政指数、総生産額など8指標</span></div>
+              <div><b>自治体特性</b><span>産業構造、転入者割合など8指標</span></div>
+              <div><b>情報化潜在力</b><span>情報システム経費、PC保有率など8指標</span></div>
+            </div>
+            <p>全国1,700以上の自治体を、オープンデータとWebクローリングで集めた定性データの両面から可視化しました。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mC-foot">
+      <div class="wrap">
+        <div>
+          <p style="margin-bottom:12px">開発のご相談・お見積もり</p>
+          <a class="big" href="mailto:zhao@cnw-grp.com">zhao@cnw-grp.com</a>
+        </div>
+        <p>株式会社チャイナネットワーク<br>〒179-0075 東京都練馬区高松1-31-12<br>杭州立盛軟件開発有限公司<br>中国杭州市西湖区黄姑山路29号 頤高創業大厦902</p>
+        <small>© 1996–2026 China Network Co., Ltd.</small>
+      </div>
+    </footer>
+  </div>
+</section>
+
+<script>
+  // 案B: project name wall with industry filter
+  const projects = [
+    ["伝送路予実管理システム","通信"],["伝送路警報システム","通信"],["NEOシステム","通信"],["プリペイドカード総合管理システム","通信"],["携帯電話メーラー開発（中国向け）","通信"],["局舎・伝送路地図情報管理システム","通信"],["次期携帯通信テストツール開発","通信"],["テレビ報道支援システム","通信"],["次期基盤開発","通信"],
+    ["融資稟議システム","金融"],["自己査定システム","金融"],["格付けシステム","金融"],["投信窓売システム","金融"],["テレホンバンキングシステム","金融"],["次期勘定系システム","金融"],["電子現金・ICカード発行システム","金融"],["融資支援システム","金融"],
+    ["自治体ターゲット選定支援システム","行政"],["総合文書管理","行政"],["行政管理ICカード","行政"],["電子政府・電子申請","行政"],["電子パスポート・電子カルテ","行政"],["国保連OCRシステム","行政"],["給与計算パッケージ","行政"],["農地管理システム","行政"],
+    ["物流管理システム（RFID）","その他"],["三次元住宅設計システム","その他"],["CM放送管理システム","その他"],["英検システム","その他"],["不正アクセス防止システム","その他"],["プリンタセキュリティシステム","その他"],["電子透かしシステム","その他"]
+  ];
+  const wall = document.getElementById("mB-wall");
+  function renderWall(f) {
+    wall.innerHTML = projects
+      .map(([name, ind], i, all) => {
+        const sep = i < all.length - 1 ? '<span class="sep">/</span>' : '';
+        const label = (f === "all" || f === ind) ? `<a href="#plan-b">${name}</a>` : name;
+        return `<span class="nm">${label}${sep}</span>`;
+      })
+      .join(' ');
+  }
+  renderWall("all");
+  document.querySelectorAll(".mB-filter button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".mB-filter button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      renderWall(btn.dataset.f);
+    });
+  });
+
+  // 案C: local time in each city
+  function tick() {
+    document.querySelectorAll("[data-tz]").forEach(el => {
+      el.textContent = new Intl.DateTimeFormat("ja-JP", { timeZone: el.dataset.tz, hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
+    });
+  }
+  tick(); setInterval(tick, 15000);
+</script>
+</body>
+</html>

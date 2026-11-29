@@ -1,0 +1,203 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Dark mode is not offered; keep `dark:` utilities inert (never matches). */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: var(--font-plex-jp), "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
+
+  /* 案A Ledger tokens */
+  --color-ink: #1f2328;
+  --color-ink-2: #545b64;
+  --color-rule: #dadde1;
+  --color-ai: #1d3f8f;
+  --color-ai-soft: #eef1f8;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #1f2328;
+  --card: #ffffff;
+  --card-foreground: #1f2328;
+  --popover: #ffffff;
+  --popover-foreground: #1f2328;
+  --primary: #1d3f8f;
+  --primary-foreground: #ffffff;
+  --secondary: #eef1f8;
+  --secondary-foreground: #1d3f8f;
+  --muted: #f5f6f8;
+  --muted-foreground: #545b64;
+  --accent: #eef1f8;
+  --accent-foreground: #1d3f8f;
+  --destructive: #b42318;
+  --border: #dadde1;
+  --input: #dadde1;
+  --ring: #1d3f8f;
+  --radius: 2px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "palt";
+    font-size: 16px;
+    line-height: 1.9;
+  }
+  /* Japanese line breaking: keep phrases together, strict kinsoku */
+  :lang(ja) {
+    line-break: strict;
+    word-break: auto-phrase;
+  }
+  h1, h2, h3, h4 {
+    word-break: auto-phrase;
+    font-weight: 500;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-ai);
+    color: #fff;
+  }
+}
+
+@layer components {
+  /* Page container: 1280 max, 48px gutters desktop, 20px on mobile */
+  .wrap {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 48px;
+    }
+  }
+
+  /* Visible vertical guide lines at the container edges (Stripe) */
+  .guides {
+    position: relative;
+  }
+  .guides::before,
+  .guides::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--color-rule);
+    pointer-events: none;
+  }
+  .guides::before {
+    left: 10px;
+  }
+  .guides::after {
+    right: 10px;
+  }
+  @media (min-width: 768px) {
+    .guides::before {
+      left: max(24px, calc(50% - 616px));
+    }
+    .guides::after {
+      right: max(24px, calc(50% - 616px));
+    }
+  }
+
+  /* Small indigo square + label (SmartHR) */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--color-ink-2);
+  }
+  .tag::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    flex: none;
+    background: var(--color-ai);
+  }
+
+  /* Underline that grows on hover */
+  .link-grow {
+    background-image: linear-gradient(var(--color-ai), var(--color-ai));
+    background-position: 0 calc(100% - 4px);
+    background-size: 0 1px;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s ease-out;
+  }
+  @media (hover: hover) {
+    .link-grow:hover {
+      background-size: 100% 1px;
+    }
+  }
+  .link-grow[aria-current="page"] {
+    color: var(--color-ai);
+    background-size: 100% 1px;
+  }
+
+  /* Text link in accent with underline on hover */
+  .link-ai {
+    color: var(--color-ai);
+    font-weight: 500;
+    text-underline-offset: 4px;
+  }
+  @media (hover: hover) {
+    .link-ai:hover {
+      text-decoration: underline;
+    }
+  }
+
+  /* Long-form body copy */
+  .prose-ja p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--color-ink-2);
+  }
+  .prose-ja p + p {
+    margin-top: 1.2em;
+  }
+}

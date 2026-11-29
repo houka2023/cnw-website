@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "version-a",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "versions/version-a", "run", "dev", "--", "--port", "3101"],
+      "port": 3101
+    },
+    {
+      "name": "version-c",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "versions/version-c", "run", "dev", "--", "--port", "3103"],
+      "port": 3103
+    }
+  ]
+}
