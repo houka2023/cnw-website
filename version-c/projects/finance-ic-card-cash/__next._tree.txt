@@ -1,5 +1,5 @@
 :HL["/cnw-website/version-c/_next/static/chunks/0d0ogxyig4ku~.css","style"]
-:HL["/cnw-website/version-c/_next/static/chunks/0tmq.855v4.bg.css","style"]
+:HL["/cnw-website/version-c/_next/static/chunks/178_au855~8r6.css","style"]
 :HL["/cnw-website/version-c/_next/static/media/18d7a010db32adb5-s.14b1rtyfm.p.a.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/cnw-website/version-c/_next/static/media/21ca8f3f56c22ca2-s.p.0fmzj955937qe.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"projects","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"finance-ic-card-cash","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"OAbHazFE59oljG-XfXoMf"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"projects","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"finance-ic-card-cash","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"sA0_A5Rb66BuVO_KIr2rh"}
