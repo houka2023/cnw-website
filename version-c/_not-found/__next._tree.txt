@@ -1,3 +1,3 @@
 :HL["/cnw-website/version-c/_next/static/chunks/0d0ogxyig4ku~.css","style"]
-:HL["/cnw-website/version-c/_next/static/chunks/0pn.j_zig5zu2.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"_ayJKRzBwHrkv6quXsrj-"}
+:HL["/cnw-website/version-c/_next/static/chunks/0tmq.855v4.bg.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"OAbHazFE59oljG-XfXoMf"}

@@ -1,5 +1,5 @@
 :HL["/cnw-website/version-a/_next/static/chunks/02o7ls659_xb4.css","style"]
-:HL["/cnw-website/version-a/_next/static/chunks/0r9vlmjarwqyh.css","style"]
+:HL["/cnw-website/version-a/_next/static/chunks/0v5_d_j1bs2as.css","style"]
 :HL["/cnw-website/version-a/_next/static/media/00ff1387f0b1df6d-s.p.0ot_91ypfxtu..woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/cnw-website/version-a/_next/static/media/011e17db7b13c28a-s.p.181bb8wwk-iyb.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/cnw-website/version-a/_next/static/media/02aa8820ef89f9a7-s.p.14exf1v83o2sd.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -243,4 +243,4 @@
 :HL["/cnw-website/version-a/_next/static/media/fd301d14ca0c6f18-s.p.0krc-zw0q9v~f.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/cnw-website/version-a/_next/static/media/fd9d2b0d67826191-s.p.0~f59puj6xedy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/cnw-website/version-a/_next/static/media/ff51cabea89e44f3-s.p.0j-b7a3tv3f-u.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"projects","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"telecom-neo","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"ElB6FeGkk3mCEJw3ZmeFQ"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"projects","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"telecom-neo","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"h_1odh803ZRP1aunOH4Kx"}
