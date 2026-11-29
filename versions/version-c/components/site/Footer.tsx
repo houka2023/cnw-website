@@ -1,10 +1,19 @@
 import Link from "next/link";
+import { DotPattern } from "@/components/ui/dot-pattern";
 import { company, nav, offices } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="border-t border-ink">
-      <div className="wrap grid gap-10 pt-12 pb-8 md:grid-cols-2 md:gap-8">
+    <footer className="relative overflow-hidden border-t border-ink">
+      <span aria-hidden className="pointer-events-none absolute top-0 left-0 h-56 w-full md:w-1/2">
+        <DotPattern
+          width={16}
+          height={16}
+          cr={1}
+          className="text-ink/10 [mask-image:radial-gradient(ellipse_at_top_left,#000_0%,transparent_60%)]"
+        />
+      </span>
+      <div className="wrap relative grid gap-10 pt-12 pb-8 md:grid-cols-2 md:gap-8">
         <div>
           <p className="text-[13px] text-ink-2">開発のご相談・お見積もり</p>
           <a

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CityClock } from "@/components/site/CityClock";
 import { CityName } from "@/components/site/CityName";
+import { EastAsiaMap } from "@/components/site/EastAsiaMap";
 import { PageHeader } from "@/components/site/PageHeader";
 import { offices } from "@/lib/site";
 
@@ -18,7 +19,15 @@ export default function CompanyPage() {
         title="拠点"
         lead="東京の本社と杭州の開発拠点。時差1時間のふたつの拠点が、同じ案件をひとつのチームとして担当します。"
         crumbs={[{ label: "拠点" }]}
+        texture={false}
       />
+
+      {/* The two offices on one map, line drawn (no animation here) */}
+      <div className="relative h-[180px] overflow-hidden md:h-[340px]">
+        <div className="band-map">
+          <EastAsiaMap arc="static" />
+        </div>
+      </div>
 
       <div className="wrap pb-16 md:pb-32">
         {offices.map((o) => (

@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import { BlurFade } from "@/components/ui/blur-fade";
+import LedgerGrid from "@/components/site/LedgerGrid";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -22,8 +23,9 @@ export default function PageHeader({
   crumbs: Crumb[];
 }) {
   return (
-    <section>
-      <div className="wrap pt-6 pb-16 md:pt-8 md:pb-24">
+    <section className="relative overflow-hidden">
+      <LedgerGrid mask="radial-gradient(ellipse 70% 120% at 100% 0%, #000 25%, transparent 75%)" />
+      <div className="wrap relative pt-6 pb-16 md:pt-8 md:pb-24">
         <Breadcrumb>
           <BreadcrumbList className="flex flex-wrap items-center gap-1.5 text-[13px] text-ink-2">
             <BreadcrumbItem>
