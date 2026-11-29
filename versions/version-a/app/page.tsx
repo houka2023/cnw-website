@@ -11,19 +11,21 @@ import {
 } from "@/components/ui/table";
 import Section from "@/components/site/Section";
 import CtaBand from "@/components/site/CtaBand";
+import AiTag from "@/components/site/AiTag";
 import LedgerGrid from "@/components/site/LedgerGrid";
 import { offices, services } from "@/lib/site";
 import { getProject, getProjectDetail, projects } from "@/lib/projects";
 
 const ledgerSlugs = [
+  "rail-wheelset-ai-inspection",
   "municipal-visualization",
   "finance-loan-decision",
   "telecom-transmission-alarm",
   "gov-e-application",
-  "finance-next-core",
 ];
 
 const previewSlugs = [
+  "rail-wheelset-ai-inspection",
   "municipal-visualization",
   "telecom-transmission-mgmt",
   "broadcast-news-support",
@@ -92,6 +94,7 @@ export default function Home() {
                       <span className="font-medium text-ai">{p.industry}</span>
                       <span className="leading-[1.6]">
                         {p.title}
+                        {p.ai && <AiTag />}
                         <span className="mt-0.5 block text-xs text-ink-2">{p.client}</span>
                       </span>
                     </Link>
@@ -192,6 +195,7 @@ export default function Home() {
                   <Link href={`/projects/${p.slug}/`} className="hover:text-ai hover:underline hover:underline-offset-4">
                     {p.title}
                   </Link>
+                  {p.ai && <AiTag />}
                   <span className="mt-0.5 block text-xs text-ink-2 sm:hidden">{p.client}</span>
                 </TableCell>
                 <TableCell className="hidden px-0 py-4 align-top whitespace-normal text-ink-2 sm:table-cell">

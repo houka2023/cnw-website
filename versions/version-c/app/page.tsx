@@ -4,6 +4,7 @@ import { CityClock } from "@/components/site/CityClock";
 import { CityName } from "@/components/site/CityName";
 import { EastAsiaMap } from "@/components/site/EastAsiaMap";
 import { DotPattern } from "@/components/ui/dot-pattern";
+import { AiTag } from "@/components/site/AiTag";
 import { SectionHead } from "@/components/site/SectionHead";
 import { offices, services } from "@/lib/site";
 import { getProject, getProjectDetail, projects } from "@/lib/projects";
@@ -14,6 +15,7 @@ const cityNotes = {
 } as const;
 
 const pickedSlugs = [
+  "rail-wheelset-ai-inspection",
   "telecom-transmission-alarm",
   "finance-loan-decision",
   "gov-e-application",
@@ -21,7 +23,6 @@ const pickedSlugs = [
   "finance-next-core",
   "gov-doc-mgmt",
   "broadcast-news-support",
-  "logistics-rfid",
 ];
 
 export default function Home() {
@@ -206,6 +207,7 @@ export default function Home() {
                 <span>
                   <span className="block leading-[1.6] decoration-seiji decoration-2 underline-offset-6 group-hover:underline">
                     {p.title}
+                    {p.ai && <AiTag />}
                   </span>
                   <span className="mt-1 block text-[13px] text-ink-2">{p.client}</span>
                 </span>

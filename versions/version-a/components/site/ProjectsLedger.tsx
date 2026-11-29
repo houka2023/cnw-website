@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import AiTag from "@/components/site/AiTag";
 import { industries, type ProjectSummary } from "@/lib/projects";
 
 const filters = ["すべて", ...industries] as const;
@@ -16,7 +17,10 @@ function Rows({ items }: { items: ProjectSummary[] }) {
             className="grid grid-cols-[48px_1fr] gap-x-3 gap-y-1 py-4 transition-colors hover:bg-ai-soft md:grid-cols-[72px_1fr_200px] md:gap-x-6 md:px-2"
           >
             <span className="text-sm font-medium text-ai md:row-span-2">{p.industry}</span>
-            <span className="text-[15px] leading-[1.6]">{p.title}</span>
+            <span className="text-[15px] leading-[1.6]">
+              {p.title}
+              {p.ai && <AiTag />}
+            </span>
             <span className="col-start-2 text-[13px] text-ink-2 md:col-start-3 md:row-start-1">{p.client}</span>
             <span className="col-start-2 text-xs leading-[1.7] text-ink-2">{p.tech.join(" / ")}</span>
           </Link>

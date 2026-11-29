@@ -8,7 +8,16 @@ import Section from "@/components/site/Section";
 import CtaBand from "@/components/site/CtaBand";
 import InlineCount from "@/components/site/InlineCount";
 import { company } from "@/lib/site";
-import { getProject, getProjectDetail, projects, type ProjectDetail } from "@/lib/projects";
+import AiPillars from "@/components/site/AiPillars";
+import LedgerGrid from "@/components/site/LedgerGrid";
+import {
+  getProject,
+  getProjectDetail,
+  getProjectHighlight,
+  projects,
+  type ProjectDetail,
+  type ProjectHighlight,
+} from "@/lib/projects";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -38,6 +47,48 @@ function RuledList({ items }: { items: string[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+// Overview-level page for a showcased project: selling points, what it is, what the AI does.
+function HighlightSections({ h }: { h: ProjectHighlight }) {
+  return (
+    <>
+      <section className="relative z-10 overflow-hidden bg-ai-deep text-white" aria-labelledby="highlight-title">
+        <LedgerGrid tone="white" span="full" mask="linear-gradient(to left, #000 10%, transparent 75%)" />
+        <div className="wrap relative grid gap-y-8 py-16 md:grid-cols-12 md:gap-x-8 md:py-20">
+          <div className="md:col-span-3">
+            <span className="tag text-white/70 before:bg-white">この案件の特長</span>
+            <h2 id="highlight-title" className="mt-4 text-[clamp(22px,2.2vw,28px)] leading-[1.45] font-medium">
+              AIとロボットを、ひとつのシステムに
+            </h2>
+          </div>
+          <div className="min-w-0 md:col-span-9">
+            <AiPillars pillars={h.pillars} />
+          </div>
+        </div>
+      </section>
+
+      <Section label="概要" title="何をつくったか" className="border-t-0">
+        <div className="prose-ja max-w-[40em]">
+          {h.overview.map((p) => (
+            <p key={p.slice(0, 16)}>{p}</p>
+          ))}
+        </div>
+      </Section>
+
+      <Section label="AI" title="AIが担うこと">
+        <ul className="grid gap-x-8 border-b border-rule md:grid-cols-2">
+          {h.aiRoles.map((r) => (
+            <li key={r.title} className="border-t border-rule py-5">
+              <h3 className="text-[17px] leading-[1.5] font-medium">{r.title}</h3>
+              <p className="mt-2 text-[15px] leading-[1.9] text-ink-2">{r.body}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 bg-ai-soft px-5 py-5 text-[15px] leading-[1.9] md:px-8">{h.note}</p>
+      </Section>
+    </>
   );
 }
 
@@ -164,6 +215,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   const p = getProject(slug);
   if (!p) notFound();
   const d = getProjectDetail(slug);
+  const h = getProjectHighlight(slug);
   const related = projects.filter((x) => x.industry === p.industry && x.slug !== p.slug).slice(0, 5);
 
   const facts: [string, string][] = [
@@ -181,6 +233,8 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         title={p.title}
         lead={p.excerpt ?? `${p.client}向けに開発した${p.title}です。`}
       />
+
+      {h && <HighlightSections h={h} />}
 
       <Section label="案件の概要" title="基本情報">
         <dl className="grid grid-cols-[72px_1fr] border-t border-ink text-[15px] leading-[1.8] md:grid-cols-[140px_1fr]">

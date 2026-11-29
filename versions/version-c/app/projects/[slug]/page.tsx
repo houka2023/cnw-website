@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/site/PageHeader";
 import { company } from "@/lib/site";
-import { getProject, getProjectDetail, projects, type ProjectDetail } from "@/lib/projects";
+import { AiPillars } from "@/components/site/AiPillars";
+import { DotPattern } from "@/components/ui/dot-pattern";
+import { getProject, getProjectDetail, getProjectHighlight, projects, type ProjectDetail } from "@/lib/projects";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -160,6 +162,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   const p = getProject(slug);
   if (!p) notFound();
   const d = getProjectDetail(slug);
+  const h = getProjectHighlight(slug);
 
   const meta: [string, string][] = [
     ["分野", p.industry],
@@ -178,6 +181,51 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         lead={p.excerpt}
         crumbs={[{ href: "/projects/", label: "実績" }, { label: p.title }]}
       />
+
+      {h && (
+        <>
+          {/* Overview-level showcase: selling points, the system, the AI roles */}
+          <section className="on-dark relative overflow-hidden" aria-labelledby="highlight-title">
+            <span aria-hidden className="pointer-events-none absolute top-0 right-0 h-[80%] w-[70%] md:w-[55%]">
+              <DotPattern
+                width={18}
+                height={18}
+                cr={1}
+                className="text-white/10 [mask-image:radial-gradient(ellipse_at_top_right,#000_0%,transparent_65%)]"
+              />
+            </span>
+            <div className="wrap relative py-14 md:py-20">
+              <h2 id="highlight-title" className="text-[clamp(22px,2.2vw,28px)] leading-[1.4]">
+                AIとロボットを、ひとつのシステムに
+              </h2>
+              <div className="mt-8">
+                <AiPillars pillars={h.pillars} />
+              </div>
+            </div>
+          </section>
+
+          <div className="wrap pt-6 md:pt-10">
+            <Block title="概要">
+              <div className="max-w-[40em] space-y-5 text-base leading-[1.9]">
+                {h.overview.map((t) => (
+                  <p key={t.slice(0, 16)}>{t}</p>
+                ))}
+              </div>
+            </Block>
+            <Block title="AIが担うこと">
+              <ul className="grid border-t border-line md:grid-cols-2 md:gap-x-8">
+                {h.aiRoles.map((r) => (
+                  <li key={r.title} className="border-b border-line py-5">
+                    <h3 className="text-lg leading-[1.5] font-bold">{r.title}</h3>
+                    <p className="mt-2 text-[15px] leading-[1.9] text-ink-2">{r.body}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-8 rounded-[2px] bg-panel px-5 py-5 text-[15px] leading-[1.9] md:px-8">{h.note}</p>
+            </Block>
+          </div>
+        </>
+      )}
 
       <div className="wrap pb-16 md:pb-32">
         <dl className="grid grid-cols-[5em_1fr] border-t border-ink text-[15px] leading-[1.8] md:grid-cols-[8em_1fr]">

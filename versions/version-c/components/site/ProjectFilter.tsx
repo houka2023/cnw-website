@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import type { ProjectSummary } from "@/lib/projects";
+import { AiTag } from "@/components/site/AiTag";
+import { industries, type ProjectSummary } from "@/lib/projects";
 
-const filters = ["すべて", "通信", "金融", "行政", "その他"] as const;
+const filters = ["すべて", ...industries] as const;
 
 export function ProjectFilter({ projects }: { projects: ProjectSummary[] }) {
   return (
@@ -23,7 +24,7 @@ export function ProjectFilter({ projects }: { projects: ProjectSummary[] }) {
               className="h-11! flex-none rounded-none px-0 text-sm font-bold text-ink-2 after:bottom-[-1px]! after:bg-seiji data-active:text-ink"
             >
               {f}
-              <span className="font-display text-xs font-normal tabular-nums">{count}</span>
+              <span className="hidden font-display text-xs font-normal tabular-nums sm:inline">{count}</span>
             </TabsTrigger>
           );
         })}
@@ -43,6 +44,7 @@ export function ProjectFilter({ projects }: { projects: ProjectSummary[] }) {
                     <span className="text-[13px] text-ink-2">{p.industry}</span>
                     <span className="leading-[1.6] decoration-seiji decoration-2 underline-offset-6 group-hover:underline">
                       {p.title}
+                      {p.ai && <AiTag />}
                     </span>
                     <span className="text-[13px] text-ink-2">{p.client}</span>
                     <span className="text-[13px] leading-[1.7] text-ink-2">{p.tech.join("、")}</span>

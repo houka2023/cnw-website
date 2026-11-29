@@ -2,10 +2,20 @@ export type ProjectSummary = {
   slug: string;
   title: string;
   client: string;
-  industry: "通信" | "金融" | "行政" | "その他";
+  industry: "鉄道" | "通信" | "金融" | "行政" | "その他";
   tech: string[];
   excerpt?: string;
   featured?: boolean;
+  /** AI is central to this project; lists mark it with an "AI" tag. */
+  ai?: boolean;
+};
+
+// Overview-level showcase for a project we describe without full details.
+export type ProjectHighlight = {
+  overview: string[];
+  pillars: { tag: string; title: string; body: string }[];
+  aiRoles: { title: string; body: string }[];
+  note: string;
 };
 
 export type ProjectDetail = ProjectSummary & {
@@ -29,6 +39,17 @@ export type ProjectDetail = ProjectSummary & {
 
 export const projects: ProjectSummary[] = [
   {
+    slug: "rail-wheelset-ai-inspection",
+    title: "高速鉄道 輪軸探傷AI判定支援システム",
+    client: "某鉄道輪軸メーカーグループ",
+    industry: "鉄道",
+    tech: ["AI画像解析", "超音波波形解析", "類似事例検索", "探傷ロボット連携", "ナレッジベース", "Web／モバイル"],
+    excerpt:
+      "高速鉄道の輪軸（車輪と車軸）の探傷データを製造から廃棄までつなぎ、AIが欠陥の判定を支援するシステム。探傷ロボットと融合させて開発し、海外にも輸出しています。",
+    featured: true,
+    ai: true,
+  },
+  {
     slug: "municipal-visualization",
     title: "自治体ターゲット選定支援システム PoC開発・検証",
     client: "某大手SIerグループ",
@@ -36,7 +57,6 @@ export const projects: ProjectSummary[] = [
     tech: ["Python", "Django", "PostgreSQL", "Webクローリング", "テキストマイニング", "Linux"],
     excerpt:
       "全国1,700以上の自治体を対象に、オープンデータと定性データを掛け合わせて自治体特性を可視化するWEBシステムのPoC開発・検証（PH2.0）。",
-    featured: true,
   },
   // 通信
   { slug: "telecom-transmission-mgmt", title: "伝送路予実管理システム", client: "某通信大手", industry: "通信", tech: ["Windows", "Oracle", "Java", "JSP", "PL/SQL"] },
@@ -263,7 +283,60 @@ export const projectDetails: Record<string, ProjectDetail> = {
   },
 };
 
-export const industries: ProjectSummary["industry"][] = ["通信", "金融", "行政", "その他"];
+export const projectHighlights: Record<string, ProjectHighlight> = {
+  "rail-wheelset-ai-inspection": {
+    overview: [
+      "高速鉄道の輪軸（車輪と車軸）は、超音波や磁粉による探傷検査で安全を確かめます。その判定のノウハウは少数のベテラン検査員に集中し、製造時と保守時の検査データも別々に管理されていました。",
+      "本システムは、輪軸1本ごとの検査データを製造から廃棄まで一本につなぎ、AIが検査員の判定を支えます。難しい事例は専門家がオンラインで合議し、その結論が知識として蓄積されていきます。",
+    ],
+    pillars: [
+      {
+        tag: "AI",
+        title: "AIが欠陥の判定を支援",
+        body: "超音波の波形と磁粉探傷の画像をAIが解析し、欠陥の疑いを見つけます。欠陥の種類を推定し、確信度と根拠も示します。",
+      },
+      {
+        tag: "ロボット",
+        title: "探傷ロボットと融合",
+        body: "探傷ロボットが集めた検査データを、そのままAIが解析します。検査から判定の支援までを、一つの流れにしました。",
+      },
+      {
+        tag: "海外",
+        title: "海外にも輸出",
+        body: "開発したシステムは、海外にも輸出しています。",
+      },
+    ],
+    aiRoles: [
+      {
+        title: "欠陥の疑いを自動で見つける",
+        body: "超音波の波形、磁粉探傷の画像、現場で撮った写真をAIが読み取り、欠陥の疑いがあるものを拾い上げます。",
+      },
+      {
+        title: "欠陥の種類を推定する",
+        body: "亀裂・介在物・腐食などの種類をAIが推定し、確信度と根拠を示します。",
+      },
+      {
+        title: "似た事例を探し出す",
+        body: "過去の欠陥事例から、波形や画像が似たものをAIが探し、当時の判定と処置を示します。",
+      },
+      {
+        title: "欠陥の進行を予兆でとらえる",
+        body: "同じ輪軸の検査結果を製造時から時系列で追い、欠陥が広がるリスクを知らせます。",
+      },
+      {
+        title: "言葉の指示で集計する",
+        body: "「直近3か月の亀裂の分布」のように言葉で指示するだけで、AIが集計とグラフを作ります。",
+      },
+      {
+        title: "知識を蓄積する",
+        body: "専門家の合議の結論をAIが整理し、知識ベースに蓄積します。使うほど判定の支援が確かになります。",
+      },
+    ],
+    note: "AIは判定を支援する役割です。最終的な合否は、資格を持つ検査員が確認して決めます。",
+  },
+};
+
+export const industries: ProjectSummary["industry"][] = ["鉄道", "通信", "金融", "行政", "その他"];
 
 export function getProject(slug: string): ProjectSummary | undefined {
   return projects.find((p) => p.slug === slug);
@@ -271,4 +344,8 @@ export function getProject(slug: string): ProjectSummary | undefined {
 
 export function getProjectDetail(slug: string): ProjectDetail | undefined {
   return projectDetails[slug];
+}
+
+export function getProjectHighlight(slug: string): ProjectHighlight | undefined {
+  return projectHighlights[slug];
 }
