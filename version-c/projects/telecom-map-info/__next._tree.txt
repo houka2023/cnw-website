@@ -1,5 +1,5 @@
 :HL["/cnw-website/version-c/_next/static/chunks/0d0ogxyig4ku~.css","style"]
-:HL["/cnw-website/version-c/_next/static/chunks/09qaswn_-ex1q.css","style"]
+:HL["/cnw-website/version-c/_next/static/chunks/16lx~dstm7-a1.css","style"]
 :HL["/cnw-website/version-c/_next/static/media/18d7a010db32adb5-s.14b1rtyfm.p.a.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/cnw-website/version-c/_next/static/media/21ca8f3f56c22ca2-s.p.0fmzj955937qe.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"projects","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"telecom-map-info","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"_cHmQaGBtVp8VQBQkMuwa"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"projects","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"telecom-map-info","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"k-_GzDX8IkbbeudaE_xig"}
