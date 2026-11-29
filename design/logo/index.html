@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CNW ロゴ案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600&family=IBM+Plex+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; padding: 20px 16px 48px; background: #F4F4F2; color: #1F2328; font-family: "IBM Plex Sans JP", system-ui, sans-serif; }
+  h1 { margin: 0; font-size: 18px; font-weight: 600; }
+  .lead { margin: 6px 0 20px; font-size: 13px; line-height: 1.8; color: #545B64; max-width: 40em; }
+  .plan { max-width: 720px; margin: 0 0 20px; padding: 20px; background: #fff; border: 1px solid #DADDE1; border-radius: 4px; }
+  .plan h2 { margin: 0; font-size: 16px; font-weight: 600; }
+  .plan p { margin: 4px 0 16px; font-size: 13px; line-height: 1.8; color: #545B64; }
+  .big { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .sizes { display: flex; gap: 14px; align-items: flex-end; margin-top: 16px; }
+  .sizes span { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; color: #777; }
+  .lock { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 14px; border: 1px solid #DADDE1; }
+  .lock.a { font-size: 18px; font-weight: 600; letter-spacing: -.01em; color: #1F2328; background: #fff; }
+  .lock.c { font-family: "Archivo", Arial, sans-serif; font-stretch: 112%; font-size: 21px; font-weight: 600; letter-spacing: -.02em; color: #16201C; background: #EEF0EC; }
+  .lock small { font-family: "IBM Plex Sans JP", sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0; color: #545B64; }
+  svg { display: block; flex: none; }
+  .ai { color: #1D3F8F; } .seiji { color: #2F6F62; }
+</style>
+</head>
+<body>
+<h1>CNW ロゴ案（C と N の融合・篆書風）</h1>
+<p class="lead">C と N をひとつの形にまとめた案です。篆書のように、線の太さを均一にし、角を丸め、線と線の間隔をそろえています。N の斜めの線は、篆書らしい折り返しの線に置き換えました。左が線だけのマーク、右が印章風です。</p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="g-1" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 包：C が N を包む -->
+      <path d="M41 7.5H15Q5 7.5 5 17.5V30.5Q5 40.5 15 40.5H41"/>
+      <path d="M15 32.5V20.5a5 5 0 0 1 10 0V27.5a5 5 0 0 0 10 0V15.5"/>
+    </g>
+    <g id="g-2" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 連：C から N へ、一本の線 -->
+      <path d="M16.5 8H13Q5 8 5 16V32Q5 40 13 40H18.5Q24.5 40 24.5 34V15.5a4.75 4.75 0 0 1 9.5 0V32.5a4.75 4.75 0 0 0 9.5 0V8"/>
+    </g>
+    <g id="g-3" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 印：C と N を並べた角印 -->
+      <path d="M20 11H16.5Q10 11 10 17.5V30.5Q10 37 16.5 37H20"/>
+      <path d="M26 37V15.5a3 3 0 0 1 6 0V32.5a3 3 0 0 0 6 0V11"/>
+    </g>
+    <g id="g-4" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 円：輪の C の中に N -->
+      <path d="M38.97 12.3A19 19 0 1 0 38.97 35.7"/>
+      <path d="M16.5 32V20a3.75 3.75 0 0 1 7.5 0V28a3.75 3.75 0 0 0 7.5 0V16"/>
+    </g>
+
+    <symbol id="p1-line" viewBox="0 0 48 48"><use href="#g-1" stroke="currentColor"/></symbol>
+    <symbol id="p2-line" viewBox="0 0 48 48"><use href="#g-2" stroke="currentColor"/></symbol>
+    <symbol id="p3-line" viewBox="0 0 48 48"><rect x="2.5" y="2.5" width="43" height="43" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><use href="#g-3" stroke="currentColor"/></symbol>
+    <symbol id="p4-line" viewBox="0 0 48 48"><use href="#g-4" stroke="currentColor"/></symbol>
+
+    <mask id="m-1"><rect width="48" height="48" fill="#fff"/><g transform="translate(6 5.3) scale(.78)"><use href="#g-1" stroke="#000" stroke-width="3.6"/></g></mask>
+    <mask id="m-2"><rect width="48" height="48" fill="#fff"/><g transform="translate(5.3 5.3) scale(.78)"><use href="#g-2" stroke="#000" stroke-width="3.6"/></g></mask>
+    <mask id="m-3"><rect width="48" height="48" fill="#fff"/><use href="#g-3" stroke="#000"/></mask>
+    <mask id="m-4"><rect width="48" height="48" fill="#fff"/><g transform="translate(6.2 5.3) scale(.78)"><use href="#g-4" stroke="#000" stroke-width="3.6"/></g></mask>
+    <symbol id="p1-seal" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="7" fill="currentColor" mask="url(#m-1)"/></symbol>
+    <symbol id="p2-seal" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="7" fill="currentColor" mask="url(#m-2)"/></symbol>
+    <symbol id="p3-seal" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="7" fill="currentColor" mask="url(#m-3)"/></symbol>
+    <symbol id="p4-seal" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="currentColor" mask="url(#m-4)"/></symbol>
+  </defs>
+</svg>
+
+<script>
+  const plans = [
+    { k: "p1", name: "案1　包（つつむ）", note: "大きな C が N を包み込む形です。右側が開いているので C と分かり、中の折り返しの線が N です。" },
+    { k: "p2", name: "案2　連（つらなる）", note: "C を書いた線が、切れずにそのまま N になります。一本の線でつながる形で、ネットワークの意味も重ねています。" },
+    { k: "p3", name: "案3　印（しるし）", note: "C と N を縦長にして並べた角印です。落款のような、いちばん篆刻らしい形です。左が朱文（線）、右が白文（白抜き）。" },
+    { k: "p4", name: "案4　円（まる）", note: "輪の形の C の中に N を置いた丸い形です。右側の切れ目が C の開きになっています。" },
+  ];
+  const use = (id, size, cls) => `<svg class="${cls}" width="${size}" height="${size}" aria-hidden="true"><use href="#${id}"/></svg>`;
+  for (const p of plans) {
+    document.write(`
+      <section class="plan">
+        <h2>${p.name}</h2>
+        <p>${p.note}</p>
+        <div class="big">${use(p.k + "-line", 120, "ai")}${use(p.k + "-seal", 120, "ai")}${use(p.k + "-seal", 120, "seiji")}</div>
+        <div class="sizes">
+          ${[16, 24, 32, 48].map(s => `<span>${use(p.k + "-line", s, "ai")}${s}</span>`).join("")}
+          ${[16, 24, 32, 48].map(s => `<span>${use(p.k + "-seal", s, "ai")}${s}</span>`).join("")}
+        </div>
+        <div class="lock a">${use(p.k + "-line", 30, "ai")}China Network <small>株式会社チャイナネットワーク</small></div>
+        <div class="lock a">${use(p.k + "-seal", 30, "ai")}China Network <small>株式会社チャイナネットワーク</small></div>
+        <div class="lock c">${use(p.k + "-line", 32, "seiji")}China Network</div>
+        <div class="lock c">${use(p.k + "-seal", 32, "seiji")}China Network</div>
+      </section>`);
+  }
+</script>
+</body>
+</html>

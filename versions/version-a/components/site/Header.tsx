@@ -11,6 +11,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { LogoMark } from "@/components/site/LogoMark";
 import { company, nav } from "@/lib/site";
 
 function isCurrent(pathname: string, href: string) {
@@ -25,11 +26,14 @@ export default function Header() {
   return (
     <header className="border-b border-rule bg-background">
       <div className="wrap flex h-[72px] items-center justify-between gap-6">
-        <Link href="/" className="flex min-h-11 items-baseline gap-3 py-2">
-          <span className="text-[18px] font-semibold tracking-[-0.01em] whitespace-nowrap">
-            China Network
+        <Link href="/" className="flex min-h-11 items-center gap-2.5 py-2">
+          <LogoMark className="size-7 flex-none text-ai" />
+          <span className="flex items-baseline gap-3">
+            <span className="text-[18px] font-semibold tracking-[-0.01em] whitespace-nowrap">
+              China Network
+            </span>
+            <span className="hidden text-xs text-ink-2 lg:inline">{company.name}</span>
           </span>
-          <span className="hidden text-xs text-ink-2 lg:inline">{company.name}</span>
         </Link>
 
         <nav aria-label="メインメニュー" className="hidden items-center gap-7 text-sm md:flex">

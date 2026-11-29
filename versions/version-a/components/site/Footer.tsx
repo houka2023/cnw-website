@@ -1,3 +1,4 @@
+import { LogoMark } from "@/components/site/LogoMark";
 import Link from "next/link";
 import { company, nav, offices } from "@/lib/site";
 
@@ -6,7 +7,10 @@ export default function Footer() {
     <footer className="relative z-10 border-t border-rule bg-background">
       <div className="wrap grid gap-10 py-14 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-3">
-          <p className="text-[18px] font-semibold tracking-[-0.01em]">China Network</p>
+          <p className="flex items-center gap-2.5 text-[18px] font-semibold tracking-[-0.01em]">
+            <LogoMark className="size-7 flex-none text-ai" />
+            China Network
+          </p>
           <p className="mt-1 text-[13px] text-ink-2">{company.name}</p>
         </div>
 

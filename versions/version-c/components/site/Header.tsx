@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LogoMark } from "@/components/site/LogoMark";
 import { nav } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import {
@@ -29,8 +30,9 @@ export function Header() {
       <div className="wrap flex h-[72px] items-center justify-between">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center font-display text-[22px] font-semibold tracking-[-0.02em] [font-stretch:112%]"
+          className="inline-flex min-h-11 items-center gap-2.5 font-display text-[22px] font-semibold tracking-[-0.02em] [font-stretch:112%]"
         >
+          <LogoMark className="size-[30px] flex-none text-seiji" />
           China Network
         </Link>
 
@@ -61,7 +63,8 @@ export function Header() {
             メニュー
           </SheetTrigger>
           <SheetContent side="right" className="w-[86%] gap-0 border-line bg-background p-0 shadow-none">
-            <SheetTitle className="flex h-[72px] items-center border-b border-line px-5 font-display text-[20px] font-semibold tracking-[-0.02em] [font-stretch:112%]">
+            <SheetTitle className="flex h-[72px] items-center gap-2.5 border-b border-line px-5 font-display text-[20px] font-semibold tracking-[-0.02em] [font-stretch:112%]">
+              <LogoMark className="size-7 flex-none text-seiji" />
               China Network
             </SheetTitle>
             <nav aria-label="メインメニュー" className="px-5">
