@@ -53,7 +53,7 @@ export function EastAsiaMap({
   dotSize = 0.7,
   markers = true,
   arc = "none",
-  id = "map",
+  arcWidth = 0.24,
 }: {
   className?: string;
   samples?: number;
@@ -61,15 +61,14 @@ export function EastAsiaMap({
   markers?: boolean;
   /** "draw" reveals the Hangzhou→Tokyo line once on load; "static" shows it drawn. */
   arc?: "none" | "static" | "draw";
-  /** Unique per instance on a page, so each map's clipPath id is distinct. */
-  id?: string;
+  /** Stroke width of the drawn line in map units (the dash animation needs a scaling stroke). */
+  arcWidth?: number;
 }) {
   const { d, markers: points } = build(samples);
   const hz = points.find((m) => m.key === "hangzhou")!;
   const tk = points.find((m) => m.key === "tokyo")!;
   const cx = (hz.x + tk.x) / 2;
   const cy = Math.min(hz.y, tk.y) - 14;
-  const clipId = `arc-reveal-${id}`;
 
   return (
     <svg
@@ -82,21 +81,14 @@ export function EastAsiaMap({
 
       {arc !== "none" && (
         <>
-          {arc === "draw" && (
-            <defs>
-              <clipPath id={clipId}>
-                <rect className="map-arc-reveal" x={hz.x - 2} y={0} width={tk.x - hz.x + 4} height={VIEW_H} />
-              </clipPath>
-            </defs>
-          )}
           <path
             d={`M${hz.x} ${hz.y}Q${r2(cx)} ${r2(cy)} ${tk.x} ${tk.y}`}
             fill="none"
             stroke="var(--map-accent, #2f6f62)"
-            strokeWidth={1.5}
             strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
-            clipPath={arc === "draw" ? `url(#${clipId})` : undefined}
+            {...(arc === "draw"
+              ? { strokeWidth: arcWidth, pathLength: 1, className: "map-arc-draw" }
+              : { strokeWidth: 1.5, vectorEffect: "non-scaling-stroke" as const })}
           />
         </>
       )}

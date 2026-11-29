@@ -47,13 +47,13 @@ export default function Home() {
               markers and line never sit on top of the city names */}
           <div aria-hidden="true" className="relative mt-8 h-[170px] overflow-hidden md:hidden">
             <div className="band-map">
-              <EastAsiaMap arc="draw" id="hero-sm" />
+              <EastAsiaMap arc="draw" arcWidth={0.7} />
             </div>
           </div>
 
           <div className="relative mt-4 grid border-t border-ink md:mt-[72px] md:grid-cols-2">
             <div className="hero-map hidden md:block">
-              <EastAsiaMap arc="draw" id="hero-md" />
+              <EastAsiaMap arc="draw" />
             </div>
             {offices.map((o, i) => {
               const note = cityNotes[o.key];

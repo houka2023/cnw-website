@@ -204,22 +204,23 @@
     }
   }
 
-  /* Hangzhou → Tokyo line: revealed west to east once, after the headline */
-  .map-arc-reveal {
-    transform-box: fill-box;
-    transform-origin: left center;
-    transform: scaleX(0);
-    animation: map-arc-reveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
+  /* Hangzhou → Tokyo line: drawn west to east once, after the headline.
+     Animates the stroke itself; an animated clipPath is not repainted by Chrome
+     when the animation ends, which left the line invisible. */
+  .map-arc-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: map-arc-draw 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
   }
-  @keyframes map-arc-reveal {
+  @keyframes map-arc-draw {
     to {
-      transform: scaleX(1);
+      stroke-dashoffset: 0;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .map-arc-reveal {
+    .map-arc-draw {
       animation: none;
-      transform: none;
+      stroke-dashoffset: 0;
     }
   }
 
