@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[22016,["/cnw-website/version-c/_next/static/chunks/0n-wntpl_ujp3.js","/cnw-website/version-c/_next/static/chunks/13czjaki~xzg~.js","/cnw-website/version-c/_next/static/chunks/0hht.3sgmnd70.js","/cnw-website/version-c/_next/static/chunks/0d3shmwh5_nmn.js"],""]
+3:I[97367,["/cnw-website/version-c/_next/static/chunks/0n-wntpl_ujp3.js","/cnw-website/version-c/_next/static/chunks/13czjaki~xzg~.js","/cnw-website/version-c/_next/static/chunks/0hht.3sgmnd70.js","/cnw-website/version-c/_next/static/chunks/0d3shmwh5_nmn.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"rsc":["$","$1","c",{"children":[["$","section",null,{"className":"wrap pt-16 pb-24 md:pt-24 md:pb-32","children":[["$","p",null,{"className":"display-wide text-[clamp(56px,10vw,140px)] leading-none font-medium","children":"404"}],["$","h1",null,{"className":"mt-8 text-[clamp(26px,3vw,40px)] leading-[1.4]","children":"ページが見つかりません。"}],["$","p",null,{"className":"mt-4 max-w-[34em] text-base leading-[1.9] text-ink-2","children":"URLが変わったか、ページが削除された可能性があります。トップページからお探しください。"}],["$","$L2",null,{"href":"/","className":"link-u mt-6","children":"トップページへ戻る"}]]}],null,["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"-fFeL3omsaVSjEtbTdW5_"}
+5:null
