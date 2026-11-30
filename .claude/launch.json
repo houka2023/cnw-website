@@ -4,19 +4,57 @@
     {
       "name": "version-a",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "versions/version-a", "run", "dev", "--", "--port", "3101"],
+      "runtimeArgs": [
+        "--prefix",
+        "versions/version-a",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "3101"
+      ],
       "port": 3101
     },
     {
       "name": "version-c",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "versions/version-c", "run", "dev", "--", "--port", "3103"],
+      "runtimeArgs": [
+        "--prefix",
+        "versions/version-c",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "3103"
+      ],
       "port": 3103
+    },
+    {
+      "name": "version-d",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "versions/version-d",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "3104"
+      ],
+      "port": 3104
     },
     {
       "name": "design",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "3105", "--bind", "127.0.0.1", "--directory", "design"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "3105",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "design"
+      ],
       "port": 3105
     }
   ]

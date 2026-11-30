@@ -1,0 +1,202 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Dark mode is not offered; keep `dark:` utilities inert (never matches). */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: var(--font-zen), "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  --font-en: var(--font-barlow), "Arial Narrow", sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
+
+  /* 案D 青空 tokens: 藍 on bright, pale blue surfaces */
+  --color-ink: #1f2328;
+  --color-ink-2: #545b64;
+  --color-rule: #d9e1ec;
+  --color-ai: #1d4ba3;
+  --color-ai-deep: #173b82;
+  --color-ai-soft: #eef3fb;
+  --color-mist: #eaf2fc;
+  --color-pale: #f6f9fd;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #1f2328;
+  --card: #ffffff;
+  --card-foreground: #1f2328;
+  --popover: #ffffff;
+  --popover-foreground: #1f2328;
+  --primary: #1d4ba3;
+  --primary-foreground: #ffffff;
+  --secondary: #eef3fb;
+  --secondary-foreground: #1d4ba3;
+  --muted: #f6f9fd;
+  --muted-foreground: #545b64;
+  --accent: #eef3fb;
+  --accent-foreground: #1d4ba3;
+  --destructive: #b42318;
+  --border: #d9e1ec;
+  --input: #d9e1ec;
+  --ring: #1d4ba3;
+  --radius: 2px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "palt";
+    font-size: 16px;
+    line-height: 1.9;
+  }
+  /* Japanese line breaking: keep phrases together, strict kinsoku */
+  :lang(ja) {
+    line-break: strict;
+    word-break: auto-phrase;
+  }
+  h1, h2, h3, h4 {
+    word-break: auto-phrase;
+    font-weight: 700;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* On photos the 藍 ring disappears; use white there */
+  .on-photo :focus-visible {
+    outline-color: #fff;
+  }
+  ::selection {
+    background: var(--color-ai);
+    color: #fff;
+  }
+}
+
+@layer components {
+  /* Page container: 1120 max, 40px gutters desktop, 20px on mobile */
+  .wrap {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 40px;
+    }
+  }
+
+  /* English display label: condensed, uppercase */
+  .en {
+    font-family: var(--font-en);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* 藍 veil over photos. Lighter than the mockup, but dark enough for white text. */
+  .photo-veil {
+    /* Inner pages set their copy on the left, so that side gets a little more 藍 */
+    background:
+      linear-gradient(to right, rgba(16, 46, 112, 0.55) 0, rgba(16, 46, 112, 0.28) 50%, transparent 82%),
+      linear-gradient(
+      to bottom,
+      rgba(18, 52, 122, 0.62) 0,
+      rgba(24, 66, 148, 0.42) 130px,
+      rgba(29, 75, 163, 0.36) 60%,
+      rgba(24, 66, 148, 0.5) 100%
+    );
+  }
+  .photo-veil-hero {
+    background:
+      radial-gradient(ellipse 60% 44% at 50% 52%, rgba(16, 46, 112, 0.5), transparent 78%),
+      linear-gradient(
+        to bottom,
+        rgba(18, 52, 122, 0.58) 0,
+        rgba(29, 75, 163, 0.26) 150px,
+        rgba(29, 75, 163, 0.22) 60%,
+        rgba(24, 66, 148, 0.4) 100%
+      );
+  }
+
+  /* Soft 藍 shadow keeps white copy readable where the photo is bright */
+  .photo-text :is(h1, p) {
+    text-shadow: 0 1px 14px rgba(14, 40, 100, 0.55);
+  }
+
+  /* Underline that grows on hover */
+  .link-grow {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 calc(100% - 4px);
+    background-size: 0 1px;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s ease-out;
+  }
+  @media (hover: hover) {
+    .link-grow:hover {
+      background-size: 100% 1px;
+    }
+  }
+  .link-grow[aria-current="page"] {
+    background-size: 100% 1px;
+  }
+
+  /* Text link in accent with underline on hover */
+  .link-ai {
+    color: var(--color-ai);
+    font-weight: 700;
+    text-underline-offset: 4px;
+  }
+  @media (hover: hover) {
+    .link-ai:hover {
+      text-decoration: underline;
+    }
+  }
+
+  /* Long-form body copy */
+  .prose-ja p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--color-ink-2);
+  }
+  .prose-ja p + p {
+    margin-top: 1.2em;
+  }
+}

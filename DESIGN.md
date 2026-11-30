@@ -184,6 +184,35 @@
   - 写真の上に文字を載せるときは、必ず色のオーバーレイを重ねてコントラスト比 4.5:1 以上を確保する。
 - **実装時**：写真はプロジェクト内に保存して配信する（外部サイトへの直リンクはモックアップ段階のみ）。幅に応じたサイズを用意し、ヒーロー以外は遅延読み込みにする。
 
+### 2-11. 採用案：案D 青空（2026-11-30 決定・全ページ実装 `versions/version-d`）
+上司レビューで案Dを採用。あわせて受けた修正指示を、以後の固定ルールとする。
+
+- **メッセージ**：サイトの主題は「人を提供する会社から、価値を提供する会社へ。」。本文は「私たちは、人材の提供だけではなく、お客様の課題解決と事業成長につながる価値を提供します。」。旧コピー（IT Partner since 1996／通信・金融・行政の…）は使わない。
+- **事実情報**：問い合わせメールは `info@cnw-grp.com`。事業名は「システム設計・開発・保守」「コンサルタント」「ソフトウェアパッケージ・機器の輸入及び販売」「翻訳」。
+- **背景は薄く、明るく**（2-10 の「濃色のフッターナビ」「濃紺の帯」は案Dでは使わない）
+  - 面の色は 白 `#FFFFFF`／ごく薄い青 `#F6F9FD`／薄い青 `#EAF2FC` の3つだけ。濃い面は写真の上だけ。
+  - 藍は少し明るい `#1D4BA3`（見出し・ボタン・罫線）、濃い藍 `#173B82`（本文見出し）。罫線は `#D9E1EC`。
+  - 写真の上の藍のかぶせは薄め（22〜50%）。白文字が読めるよう、文字の後ろだけ少し濃くし、文字に薄い藍の影を付ける。
+  - フッターも明るい面（`#F6F9FD`）にする。
+- **書体**：英字見出しは Barlow Condensed 600（大文字）、和文は Zen Kaku Gothic New 400/500/700。
+- **英字見出しの対応表**（意味が日本語ラベルと一致すること。和製英語は使わない）
+
+| 英字 | 日本語 | 備考 |
+|---|---|---|
+| From People to Value | 人を提供する会社から、価値を提供する会社へ。 | トップのヒーロー |
+| Services | 事業 | 複数形。「Service」にしない |
+| System Development / Consulting / Software & Equipment / Translation | 4つの事業 | |
+| Works / All Works / Related Works | 実績／一覧／関連する案件 | |
+| AI × Robotics | 注目の案件 | 「Robot」ではなく分野名の Robotics |
+| Highlights / Overview / AI Features / Project Info | 特長／概要／AIにできること／基本情報 | 案件詳細 |
+| Background / System / Evaluation Model / Features / Data / Architecture / Our Role | 背景／システム概要／評価モデル／主な機能／データ／アーキテクチャ／担当範囲 | 案件詳細 |
+| Company | 会社概要 | |
+| Vision / Message / Philosophy / Principles / Profile | 目指す姿／代表メッセージ／理念／経営理念／会社概要 | |
+| Offices / Tokyo / Hangzhou | 拠点／東京本社／杭州開発拠点 | |
+| Careers | 採用情報 | 「Recruit」は和製英語なので使わない |
+| Positions / Skills / Requirements | 募集職種／活かせる経験／募集要項 | |
+| Contact / Email / Checklist | お問い合わせ／メール／書いていただきたいこと | |
+
 ### 2-8. 375px チェックリスト（全ページ必須）
 - 横スクロールが出ない（`document.documentElement.scrollWidth === 375`）。
 - 左右ガター 20px が全セクションで揃っている。
